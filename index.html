@@ -210,12 +210,16 @@
       <div class="column is-four-fifths">
         <div class="content has-text-justified">
           <p>
-            <b>[Method part 1 title].</b>
-            [Method part 1 description]
+            <b>N-Volume Scene Representation.</b>
+            Scene-level generative models produce a single surface in which touching objects share one interface, while generating each object individually scales poorly and ignores context.
+            Since objects only need to be kept apart where they touch, we distribute them over a small, fixed number of co-located volumes via proximity-weighted graph coloring.
+            Every object, including its contact surfaces, can thus be extracted as a complete mesh at a cost independent of the number of objects.
           </p>
           <p>
-            <b>[Method part 2 title].</b>
-            [Method part 2 description]
+            <b>Volume-Aware Joint Generation.</b>
+            We lift an object-level 3D generative prior to this representation by denoising all volumes jointly, keeping objects consistently placed in the scene.
+            A per-volume TSDF from predicted depth and instance masks tells the model which volume holds which object.
+            Large scenes are covered by chunks whose seams shift randomly between denoising steps.
           </p>
         </div>
       </div>
