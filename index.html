@@ -2,11 +2,10 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <!-- TODO: page description + keywords -->
-  <meta name="description" content="">
-  <meta name="keywords" content="InstanceRecon">
+  <meta name="description" content="Instance-decomposed 3D scene reconstruction from sparse multi-view RGB images, producing indoor scenes whose objects are individually complete, editable, and high-fidelity.">
+  <meta name="keywords" content="InstanceRecon, 3D scene reconstruction, instance decomposition, 3D generation">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>InstanceRecon</title>
+  <title>InstanceRecon: Instance-Decomposed Scene Reconstruction from Sparse Views</title>
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
         rel="stylesheet">
@@ -65,22 +64,26 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <!-- TODO: title -->
-          <h1 class="title is-1 publication-title">InstanceRecon: [Paper Title]</h1>
-          <!-- TODO: authors -->
+          <h1 class="title is-1 publication-title">InstanceRecon: Instance-Decomposed Scene Reconstruction from Sparse Views</h1>
           <div class="is-size-5 publication-authors">
             <span class="author-block">
-              <a href="#">[Author 1]</a><sup>1</sup>,</span>
+              <a href="https://kasothaphie.github.io/">Katharina Schmid</a><sup>1</sup>,</span>
             <span class="author-block">
-              <a href="#">[Author 2]</a><sup>1</sup>,</span>
+              <a href="https://nicolasvonluetzow.github.io/">Nicolas von Lützow</a><sup>1</sup>,</span>
             <span class="author-block">
-              <a href="#">[Author 3]</a><sup>2</sup>
+              <a href="https://scholar.google.com/citations?user=CDy95WwAAAAJ&hl=en">Jozef Hladký</a><sup>2</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://www.3dunderstanding.org/team.html">Angela Dai</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://niessnerlab.org/members/matthias_niessner/profile.html">Matthias Nießner</a><sup>1</sup>
             </span>
           </div>
 
           <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup>1</sup>[Affiliation 1],</span>
-            <span class="author-block"><sup>2</sup>[Affiliation 2]</span>
+            <span class="author-block"><sup>1</sup>Technical University of Munich,</span>
+            <span class="author-block"><sup>2</sup>Computing Systems Lab, Huawei Technologies, Switzerland</span>
           </div>
 
           <div class="column has-text-centered">
@@ -143,7 +146,12 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            [Abstract]
+            We introduce a new approach to instance-decomposed 3D scene reconstruction from sparse multi-view RGB images, producing indoor scenes whose objects are individually complete, editable, and high-fidelity.
+            Rather than reconstructing objects independently and composing them afterwards, we formulate scene reconstruction as the joint generation of <i>N</i> volumes in a shared coordinate frame.
+            We distribute instances across volumes via proximity-weighted graph coloring with soft constraints: touching objects are placed in different volumes, and where no valid coloring exists, only the least-close contacts share one.
+            Each volume thus contains a variable number of spatially separated objects, keeping <i>N</i> small and independent of scene complexity, while each object can be extracted as a complete 3D entity.
+            We lift a strong object-level 3D generative prior to this representation and jointly infer object geometry and spatial arrangement with a single scene-level model, guided by per-volume geometry conditioning.
+            This joint formulation improves reconstruction quality over compositional approaches, while the volume-based representation scales to scenes with an arbitrarily large number of objects.
           </p>
         </div>
       </div>
