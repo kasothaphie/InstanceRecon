@@ -371,3 +371,34 @@ img.media-placeholder {
   .sv-inputs { grid-template-columns: repeat(4, 1fr); }
   .sv-modes .button { font-size: 0.85rem; padding-left: .8em; padding-right: .8em; }
 }
+
+/* ---------- Disabled "coming soon" button ---------- */
+.button.is-dark.is-coming-soon,
+.button.is-dark.is-coming-soon:hover,
+.button.is-dark.is-coming-soon:focus {
+  position: relative;
+  background-color: #b5b5b5;
+  border-color: transparent;
+  color: #fff;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.button.is-coming-soon::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #363636;
+  color: #fff;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s;
+}
+/* hover on desktop, tap (focus) on touch screens */
+.button.is-coming-soon:hover::after,
+.button.is-coming-soon:focus::after { opacity: 1; }
