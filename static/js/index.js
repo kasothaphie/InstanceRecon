@@ -216,3 +216,137 @@ function initDiagSlider(el) {
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('.diag-slider').forEach(initDiagSlider);
 });
+
+// ---------- Scene viewer ----------
+// One <video> per render mode of the current scene, stacked on top of each other.
+// Switching modes seeks the new video to the current time of the old one and only
+// shows it once it is playing, so the orbit continues without a jump.
+function initSceneViewer(root) {
+  var scenes = root.dataset.scenes.split(',');
+  var modes = root.dataset.modes.split(',').map(function (m) {
+    var p = m.split(':'); return { key: p[0], label: p[1] };
+  });
+  var nInputs = parseInt(root.dataset.numInputs || '8', 10);
+  var stage = root.querySelector('.sv-stage');
+  var sceneBar = root.querySelector('.sv-scenes');
+  var modeBar = root.querySelector('.sv-modes');
+  var inputs = root.querySelector('.sv-inputs');
+
+  var scene = scenes[0], mode = modes[0].key;
+  var videos = {};          // mode -> <video> for the current scene
+  var current = null;       // visible <video>
+  var inView = false, started = false, switchToken = 0;
+
+  function videoSrc(s, m) { return 'static/videos/results/' + s + '/' + m + '.mp4'; }
+  function imgBase(s) { return 'static/images/results/' + s + '/'; }
+
+  function makeVideo(m) {
+    var v = document.createElement('video');
+    v.muted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    v.preload = 'auto';
+    v.src = videoSrc(scene, m);
+    stage.appendChild(v);
+    videos[m] = v;
+    return v;
+  }
+  function once(el, ev) {
+    return new Promise(function (res) { el.addEventListener(ev, res, { once: true }); });
+  }
+  function ready(v) { return v.readyState >= 1 ? Promise.resolve() : once(v, 'loadedmetadata'); }
+  function safePlay(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
+  function show(m) {
+    var token = ++switchToken;
+    var target = videos[m] || makeVideo(m);
+    var prev = current;
+    if (target === prev) return;
+    stage.classList.add('is-loading');
+    ready(target).then(function () {
+      if (token !== switchToken) return;
+      var t = prev ? prev.currentTime : 0;
+      if (Math.abs(target.currentTime - t) > 0.05) {
+        target.currentTime = t;
+        return once(target, 'seeked');
+      }
+    }).then(function () {
+      if (token !== switchToken) return;
+      if (inView) safePlay(target);
+      // resync once more now that the new video is ready (old one kept running meanwhile)
+      if (prev && Math.abs(target.currentTime - prev.currentTime) > 0.1) target.currentTime = prev.currentTime;
+      target.classList.add('is-visible');
+      stage.classList.remove('is-loading');
+      Object.keys(videos).forEach(function (k) {
+        if (videos[k] !== target) { videos[k].classList.remove('is-visible'); videos[k].pause(); }
+      });
+      current = target;
+    });
+  }
+
+  function loadScene(s) {
+    scene = s;
+    switchToken++;
+    Object.keys(videos).forEach(function (k) {
+      var v = videos[k]; v.pause(); v.removeAttribute('src'); v.load(); v.remove();
+    });
+    videos = {}; current = null;
+    sceneBar.querySelectorAll('.sv-scene').forEach(function (b) {
+      var on = b.dataset.scene === s;
+      b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on);
+    });
+    inputs.innerHTML = '';
+    for (var i = 1; i <= nInputs; i++) {
+      var a = document.createElement('a');
+      a.href = imgBase(s) + 'input_' + i + '.jpg'; a.target = '_blank'; a.rel = 'noopener';
+      var img = document.createElement('img');
+      img.src = a.href; img.loading = 'lazy'; img.alt = 'Input view ' + i;
+      a.appendChild(img); inputs.appendChild(a);
+    }
+    if (started) show(mode);
+  }
+
+  // build scene thumbnails
+  scenes.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.className = 'sv-scene'; b.type = 'button'; b.dataset.scene = s;
+    b.setAttribute('role', 'tab'); b.setAttribute('aria-label', 'Scene ' + (i + 1));
+    var img = document.createElement('img');
+    img.src = imgBase(s) + 'thumb.jpg'; img.alt = 'Scene ' + (i + 1); img.loading = 'lazy';
+    b.appendChild(img);
+    b.addEventListener('click', function () { if (s !== scene) loadScene(s); });
+    sceneBar.appendChild(b);
+  });
+  // build mode buttons
+  modes.forEach(function (m) {
+    var b = document.createElement('button');
+    b.className = 'button'; b.type = 'button'; b.textContent = m.label;
+    b.dataset.mode = m.key;
+    b.addEventListener('click', function () {
+      mode = m.key;
+      modeBar.querySelectorAll('.button').forEach(function (x) {
+        x.classList.toggle('is-active', x.dataset.mode === mode);
+        x.setAttribute('aria-pressed', x.dataset.mode === mode);
+      });
+      if (started) show(mode);
+    });
+    modeBar.appendChild(b);
+  });
+  modeBar.querySelector('.button').classList.add('is-active');
+
+  loadScene(scene);
+
+  // Only start downloading video when the viewer is near the screen; pause when off-screen.
+  function start() { if (!started) { started = true; show(mode); } }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+      if (inView) { start(); if (current) safePlay(current); }
+      else if (current) current.pause();
+    }, { rootMargin: '200px 0px' }).observe(stage);
+  } else { inView = true; start(); }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  var sv = document.getElementById('scene-viewer');
+  if (sv) initSceneViewer(sv);
+});

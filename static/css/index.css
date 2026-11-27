@@ -366,3 +366,85 @@ img.media-placeholder {
 }
 .diag-slider .ds-label-left  { left: 10px; }
 .diag-slider .ds-label-right { right: 10px; }
+
+/* ---------- Scene viewer ---------- */
+.scene-viewer { max-width: 960px; margin: 0 auto; }
+
+.sv-scenes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sv-scene {
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #eee;
+  opacity: 0.6;
+  transition: opacity .15s, border-color .15s;
+  aspect-ratio: 3 / 2;
+}
+.sv-scene img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sv-scene:hover { opacity: 0.9; }
+.sv-scene.is-active { opacity: 1; border-color: #363636; }
+
+.sv-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;          /* videos are 1620x1080 */
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e5e5e5;
+}
+.sv-stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.sv-stage video.is-visible { opacity: 1; }
+.sv-spinner {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 36px; height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 3px solid rgba(0,0,0,.15);
+  border-top-color: #363636;
+  border-radius: 50%;
+  animation: sv-spin .8s linear infinite;
+  z-index: 2;
+  display: none;
+}
+.sv-stage.is-loading .sv-spinner { display: block; }
+@keyframes sv-spin { to { transform: rotate(360deg); } }
+
+.sv-modes { margin: 12px 0 0 0; }
+.sv-modes .button { margin-bottom: 0 !important; }
+.sv-modes .button.is-active { background: #363636; color: #fff; border-color: #363636; z-index: 1; }
+
+.sv-inputs-label {
+  margin-top: 14px;
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+  color: #7a7a7a;
+  text-align: center;
+}
+.sv-inputs {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+}
+.sv-inputs a { display: block; aspect-ratio: 3 / 2; border-radius: 4px; overflow: hidden; background: #eee; }
+.sv-inputs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+@media screen and (max-width: 768px) {
+  .sv-scenes { gap: 5px; }
+  .sv-scene { border-width: 2px; border-radius: 6px; }
+  .sv-inputs { grid-template-columns: repeat(4, 1fr); }
+  .sv-modes .button { font-size: 0.85rem; padding-left: .8em; padding-right: .8em; }
+}

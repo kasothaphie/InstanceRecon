@@ -255,6 +255,31 @@
       </div>
     </div>
 
+    <!-- Scene viewer: pick a scene, switch render modes, see the 8 input images.
+         Files per scene <id>:
+           static/videos/results/<id>/{lit,decomposed,normals,gt}.mp4   (same orbit, same length)
+           static/images/results/<id>/thumb.jpg, input_1.jpg ... input_8.jpg
+         To add/remove/reorder scenes, edit data-scenes below. -->
+    <div class="columns is-centered" style="margin-top: 2rem;">
+      <div class="column">
+        <div id="scene-viewer" class="scene-viewer"
+             data-scenes="216b9e55e8,b119249da7,ec2cb8dae1,f9397af4cb"
+             data-modes="lit:Lit,decomposed:Decomposed,normals:Normals,gt:GT"
+             data-num-inputs="8">
+          <div class="sv-scenes" role="tablist" aria-label="Scenes"></div>
+          <div class="sv-stage">
+            <div class="sv-spinner" aria-hidden="true"></div>
+          </div>
+          <div class="sv-modes buttons has-addons is-centered" role="group" aria-label="Render mode"></div>
+          <div class="sv-inputs-label">Input: 8 images</div>
+          <div class="sv-inputs"></div>
+        </div>
+        <p class="is-size-6 has-text-black has-text-centered" style="margin-top: 0.75rem;">
+          [Scene viewer caption]
+        </p>
+      </div>
+    </div>
+
     <!-- Comparisons -->
     <!-- TODO: add static/videos/comparison/{gt,ours,baseline1,baseline2,baseline3,baseline4,baseline5}.mp4
          and rename the labels. To add/remove a slider, copy/delete one "column is-one-third" block. -->
