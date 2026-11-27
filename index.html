@@ -235,17 +235,23 @@
       </div>
     </div>
 
-    <!-- Highlight result -->
-    <!-- TODO: add static/videos/results.mp4 -->
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h3 class="title is-4">[Result title]</h3>
-        <video class="media-placeholder" autoplay controls muted loop style="width: 100%; border-radius: 8px;">
-          <source src="static/videos/results.mp4" type="video/mp4">
-        </video>
-        <p class="is-size-6 has-text-black" style="margin-top: 0.75rem;">
-          [Result caption]
-        </p>
+    <!-- Diagonal slider: lit (left) vs. instance-decomposed (right).
+         data-start = where the divider crosses the middle (0..1),
+         data-slant = horizontal offset of the line ends from the middle (fraction of width;
+                      positive = line leans right towards the bottom). -->
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="diag-slider" data-start="0.52" data-slant="0.05"
+             role="slider" tabindex="0" aria-label="Compare textured and decomposed reconstruction">
+          <img class="ds-under media-placeholder" src="static/images/results/slider_decomposed.png" alt="Instance-decomposed reconstruction" draggable="false">
+          <img class="ds-over" src="static/images/results/slider_lit.png" alt="Textured reconstruction" draggable="false">
+          <svg class="ds-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="50" y1="0" x2="50" y2="100" vector-effect="non-scaling-stroke"></line>
+          </svg>
+          <div class="ds-knob" aria-hidden="true"><span></span><span></span></div>
+          <div class="ds-label ds-label-left">Textured</div>
+          <div class="ds-label ds-label-right">Decomposed</div>
+        </div>
       </div>
     </div>
 
