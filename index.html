@@ -235,32 +235,12 @@
       </div>
     </div>
 
-    <!-- Diagonal slider: lit (left) vs. instance-decomposed (right).
-         data-start = where the divider crosses the middle (0..1),
-         data-slant = horizontal offset of the line ends from the middle (fraction of width;
-                      positive = line leans right towards the bottom). -->
-    <div class="columns is-centered">
-      <div class="column">
-        <div class="diag-slider" data-start="0.52" data-slant="0.05"
-             role="slider" tabindex="0" aria-label="Compare textured and decomposed reconstruction">
-          <img class="ds-under media-placeholder" src="static/images/results/slider_decomposed.png" alt="Instance-decomposed reconstruction" draggable="false">
-          <img class="ds-over" src="static/images/results/slider_lit.png" alt="Textured reconstruction" draggable="false">
-          <svg class="ds-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <line x1="50" y1="0" x2="50" y2="100" vector-effect="non-scaling-stroke"></line>
-          </svg>
-          <div class="ds-knob" aria-hidden="true"><span></span><span></span></div>
-          <div class="ds-label ds-label-left">Textured</div>
-          <div class="ds-label ds-label-right">Decomposed</div>
-        </div>
-      </div>
-    </div>
-
     <!-- Scene viewer: pick a scene, switch render modes, see the 8 input images.
          Files per scene <id>:
            static/videos/results/<id>/{lit,decomposed,normals,gt}.mp4   (same orbit, same length)
            static/images/results/<id>/thumb.jpg, input_1.jpg ... input_8.jpg
          To add/remove/reorder scenes, edit data-scenes below. -->
-    <div class="columns is-centered" style="margin-top: 2rem;">
+    <div class="columns is-centered">
       <div class="column">
         <div id="scene-viewer" class="scene-viewer"
              data-scenes="216b9e55e8,b119249da7,ec2cb8dae1,f9397af4cb"
@@ -276,147 +256,6 @@
         </div>
         <p class="is-size-6 has-text-black has-text-centered" style="margin-top: 0.75rem;">
           [Scene viewer caption]
-        </p>
-      </div>
-    </div>
-
-    <!-- Comparisons -->
-    <!-- TODO: add static/videos/comparison/{gt,ours,baseline1,baseline2,baseline3,baseline4,baseline5}.mp4
-         and rename the labels. To add/remove a slider, copy/delete one "column is-one-third" block. -->
-    <div class="columns is-centered has-text-centered" style="margin-top: 2rem;">
-      <div class="column is-four-fifths">
-        <h3 class="title is-4">Comparisons</h3>
-        <p class="is-size-6 has-text-grey" style="margin-bottom: 0.5rem;">
-          Drag the slider to compare each method (left) against the ground truth (right).
-        </p>
-      </div>
-    </div>
-    <div class="columns is-multiline is-variable is-2">
-      <div class="column is-one-third">
-        <div class="bal-container-small">
-          <div class="bal-wrapper">
-            <div class="bal-after">
-              <video class="media-placeholder" autoplay muted loop playsinline><source src="static/videos/comparison/gt.mp4" type="video/mp4"></video>
-              <div class="bal-afterPosition afterLabel">GT</div>
-            </div>
-            <div class="bal-before">
-              <div class="bal-before-inset">
-                <video class="media-placeholder" autoplay muted loop playsinline><source src="static/videos/comparison/ours.mp4" type="video/mp4"></video>
-                <div class="bal-beforePosition beforeLabel">Ours</div>
-              </div>
-            </div>
-            <div class="bal-handle">
-              <span class="handle-left-arrow"></span>
-              <span class="handle-right-arrow"></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="column is-one-third">
-        <div class="bal-container-small">
-          <div class="bal-wrapper">
-            <div class="bal-after">
-              <video class="media-placeholder" autoplay muted loop playsinline><source src="static/videos/comparison/gt.mp4" type="video/mp4"></video>
-              <div class="bal-afterPosition afterLabel">GT</div>
-            </div>
-            <div class="bal-before">
-              <div class="bal-before-inset">
-                <video class="media-placeholder" autoplay muted loop playsinline><source src="static/videos/comparison/baseline1.mp4" type="video/mp4"></video>
-                <div class="bal-beforePosition beforeLabel">[Baseline 1]</div>
-              </div>
-            </div>
-            <div class="bal-handle">
-              <span class="handle-left-arrow"></span>
-              <span class="handle-right-arrow"></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="column is-one-third">
-        <div class="bal-container-small">
-          <div class="bal-wrapper">
-            <div class="bal-after">
-              <video class="media-placeholder" autoplay muted loop playsinline><source src="static/videos/comparison/gt.mp4" type="video/mp4"></video>
-              <div class="bal-afterPosition afterLabel">GT</div>
-            </div>
-            <div class="bal-before">
-              <div class="bal-before-inset">
-                <video class="media-placeholder" autoplay muted loop playsinline><source src="static/videos/comparison/baseline2.mp4" type="video/mp4"></video>
-                <div class="bal-beforePosition beforeLabel">[Baseline 2]</div>
-              </div>
-            </div>
-            <div class="bal-handle">
-              <span class="handle-left-arrow"></span>
-              <span class="handle-right-arrow"></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="column is-one-third">
-        <div class="bal-container-small">
-          <div class="bal-wrapper">
-            <div class="bal-after">
-              <video class="media-placeholder" autoplay muted loop playsinline><source src="static/videos/comparison/gt.mp4" type="video/mp4"></video>
-              <div class="bal-afterPosition afterLabel">GT</div>
-            </div>
-            <div class="bal-before">
-              <div class="bal-before-inset">
-                <video class="media-placeholder" autoplay muted loop playsinline><source src="static/videos/comparison/baseline3.mp4" type="video/mp4"></video>
-                <div class="bal-beforePosition beforeLabel">[Baseline 3]</div>
-              </div>
-            </div>
-            <div class="bal-handle">
-              <span class="handle-left-arrow"></span>
-              <span class="handle-right-arrow"></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="column is-one-third">
-        <div class="bal-container-small">
-          <div class="bal-wrapper">
-            <div class="bal-after">
-              <video class="media-placeholder" autoplay muted loop playsinline><source src="static/videos/comparison/gt.mp4" type="video/mp4"></video>
-              <div class="bal-afterPosition afterLabel">GT</div>
-            </div>
-            <div class="bal-before">
-              <div class="bal-before-inset">
-                <video class="media-placeholder" autoplay muted loop playsinline><source src="static/videos/comparison/baseline4.mp4" type="video/mp4"></video>
-                <div class="bal-beforePosition beforeLabel">[Baseline 4]</div>
-              </div>
-            </div>
-            <div class="bal-handle">
-              <span class="handle-left-arrow"></span>
-              <span class="handle-right-arrow"></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="column is-one-third">
-        <div class="bal-container-small">
-          <div class="bal-wrapper">
-            <div class="bal-after">
-              <video class="media-placeholder" autoplay muted loop playsinline><source src="static/videos/comparison/gt.mp4" type="video/mp4"></video>
-              <div class="bal-afterPosition afterLabel">GT</div>
-            </div>
-            <div class="bal-before">
-              <div class="bal-before-inset">
-                <video class="media-placeholder" autoplay muted loop playsinline><source src="static/videos/comparison/baseline5.mp4" type="video/mp4"></video>
-                <div class="bal-beforePosition beforeLabel">[Baseline 5]</div>
-              </div>
-            </div>
-            <div class="bal-handle">
-              <span class="handle-left-arrow"></span>
-              <span class="handle-right-arrow"></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-full-width">
-        <p class="is-size-6 has-text-black" style="margin-top: 0rem;">
-          [Comparison caption]
         </p>
       </div>
     </div>
